@@ -1,0 +1,74 @@
+"""shearch — φ-lang v4 decoder. 3-char base-36 codes, 19,802 words.
+
+Read legacy φ-lang v4 encoded content (skill paths, old files, encrypted skills).
+v4 uses 3-char codes (36³ = 46,656 capacity).
+
+Usage:
+    from shearch import decode_v4, encode_v4, is_v4
+
+    decode_v4("a00 a01 a02")   # -> "bigmacman billing billionmail"
+    encode_v4("bigmacman")     # -> "a00"
+"""
+import os
+
+_CUR = os.path.dirname(os.path.abspath(__file__))
+_DICT_PATH = os.path.join(_CUR, "dict", "v4.dict")
+
+CODE2WORD = {}
+WORD2CODE = {}
+
+def _load():
+    global CODE2WORD, WORD2CODE
+    if CODE2WORD:
+        return
+    try:
+        with open(_DICT_PATH) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if "=" in line:
+                    code, word = line.split("=", 1)
+                    code = code.strip()
+                    word = word.strip()
+                    CODE2WORD[code] = word
+                    WORD2CODE[word] = code
+    except FileNotFoundError:
+        pass
+
+def decode_v4(text):
+    """Decode v4-encoded 3-char codes back to English words."""
+    _load()
+    if not text:
+        return ""
+    tokens = text.strip().split()
+    out = []
+    for token in tokens:
+        word = CODE2WORD.get(token)
+        out.append(word if word else token)
+    return " ".join(out)
+
+def encode_v4(text):
+    """Encode English words to v4 3-char codes. Unknown words pass through."""
+    _load()
+    if not text:
+        return ""
+    words = text.strip().split()
+    out = []
+    for w in words:
+        code = WORD2CODE.get(w)
+        out.append(code if code else w)
+    return " ".join(out)
+
+def is_v4(text):
+    """Check if text looks like v4-encoded content."""
+    if not text:
+        return False
+    tokens = text.strip().split()
+    if not tokens:
+        return False
+    _load()
+    v4_count = sum(1 for t in tokens if len(t) == 3 and t in CODE2WORD)
+    return v4_count > 0 and v4_count / len(tokens) > 0.5
+
+_load()
