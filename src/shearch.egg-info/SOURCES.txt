@@ -5,3 +5,4 @@ src/shearch.egg-info/SOURCES.txt
 src/shearch.egg-info/dependency_links.txt
 src/shearch.egg-info/top_level.txt
 src/shearch/dict/v4.dict
+src/shearch/dict/v5_codes.json
