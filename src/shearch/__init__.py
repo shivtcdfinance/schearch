@@ -71,4 +71,23 @@ def is_v4(text):
     v4_count = sum(1 for t in tokens if len(t) == 3 and t in CODE2WORD)
     return v4_count > 0 and v4_count / len(tokens) > 0.5
 
+def read(path):
+    """Read a v4-encoded file and return decoded content."""
+    _load()
+    with open(path) as f:
+        return decode_v4(f.read())
+
+def read_raw(path):
+    """Read a v4-encoded file and return raw 3-char codes (no decode)."""
+    with open(path) as f:
+        return f.read().strip()
+
+def write(path, text):
+    """Encode text as v4 and write to file."""
+    _load()
+    encoded = encode_v4(text)
+    with open(path, 'w') as f:
+        f.write(encoded)
+    return path
+
 _load()
