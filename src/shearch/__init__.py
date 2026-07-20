@@ -7,6 +7,8 @@ Both encoders work standalone. No shivtext required.
 """
 import os, json
 
+__version__ = "0.3.3"
+
 _CUR = os.path.dirname(os.path.abspath(__file__))
 _DICT_PATH = os.path.join(_CUR, "dict", "v4.dict")
 _CODES_PATH = os.path.join(_CUR, "dict", "v5_codes.json")
