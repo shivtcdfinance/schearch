@@ -165,7 +165,11 @@ def write(path, text):
 # ── v5 API (self-contained, no shivtext dependency) ──
 
 def encode_v5(text):
-    """Encode English to v5 phrase codes. Standalone — no shivtext needed."""
+    """Encode English to v5 phrase codes. Standalone — no shivtext needed.
+    
+    Output format: shearch(00 23 06) — self-describing wrapper.
+    Any system seeing this knows to decode with shearch.
+    """
     _load()
     if not text or not text.strip():
         return ""
@@ -203,13 +207,16 @@ def encode_v5(text):
         else:
             result.append(tokens[i])
             i += 1
-    return " ".join(result)
+    return f"shearch({' '.join(result)})"
 
 def decode_v5(text):
-    """Decode v5 phrase codes back to English. Standalone."""
+    """Decode v5 content. Handles both raw codes and shearch(...) wrapped."""
     _load()
     if not text:
         return ""
+    # Strip shearch() wrapper if present
+    if text.startswith("shearch(") and text.endswith(")"):
+        text = text[8:-1]
     tokens = text.strip().split()
     out = []
     for tok in tokens:
