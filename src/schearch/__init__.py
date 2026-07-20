@@ -1,4 +1,4 @@
-"""shearch — φ-lang v4 + v5 bridge. Self-contained, no external deps.
+"""schearch — φ-lang v4 + v5 bridge. Self-contained, no external deps.
 
 v4: 3-char base-36 codes, 19,802 words (legacy, skill paths)
 v5: 2-char base-62 codes, 3,781 phrase codes (transport format)
@@ -8,7 +8,7 @@ Both encoders work standalone. No shivtext required.
 """
 import os, json
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 _CUR = os.path.dirname(os.path.abspath(__file__))
 _DICT_PATH = os.path.join(_CUR, "dict", "v4.dict")
@@ -170,8 +170,8 @@ def write(path, text):
 def encode_v5(text):
     """Encode English to v5 phrase codes. Standalone — no shivtext needed.
     
-    Output format: shearch(00 23 06) — self-describing wrapper.
-    Any system seeing this knows to decode with shearch.
+    Output format: schearch(00 23 06) — self-describing wrapper.
+    Any system seeing this knows to decode with schearch.
     """
     _load()
     if not text or not text.strip():
@@ -210,16 +210,16 @@ def encode_v5(text):
         else:
             result.append(tokens[i])
             i += 1
-    return f"shearch({' '.join(result)})"
+    return f"schearch({' '.join(result)})"
 
 def decode_v5(text):
-    """Decode v5 content. Handles both raw codes and shearch(...) wrapped."""
+    """Decode v5 content. Handles both raw codes and schearch(...) wrapped."""
     _load()
     if not text:
         return ""
-    # Strip shearch() wrapper if present
-    if text.startswith("shearch(") and text.endswith(")"):
-        text = text[8:-1]
+    # Strip schearch() wrapper if present
+    if text.startswith("schearch(") and text.endswith(")"):
+        text = text[9:-1]
     tokens = text.strip().split()
     out = []
     for tok in tokens:

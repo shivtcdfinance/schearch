@@ -3,14 +3,14 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "shearch"
-version = "0.4.0"
+name = "schearch"
+version = "0.5.0"
 description = "φ-lang v4+v5 codec — 3-char base-36 v4 decoder + self-contained φphrase engine. Zero external deps."
 requires-python = ">=3.10"
 
 [project.urls]
-Homepage = "https://github.com/shivtcdfinance/shearch"
-Repository = "https://github.com/shivtcdfinance/shearch"
+Homepage = "https://github.com/shivtcdfinance/schearch"
+Repository = "https://github.com/shivtcdfinance/schearch"
 
 [tool.setuptools.package-dir]
 "" = "src"
@@ -19,4 +19,4 @@ Repository = "https://github.com/shivtcdfinance/shearch"
 where = ["src"]
 
 [tool.setuptools.package-data]
-shearch = ["dict/*.dict", "dict/*.json", "dict/*.txt"]
+schearch = ["dict/*.dict", "dict/*.json", "dict/*.txt"]

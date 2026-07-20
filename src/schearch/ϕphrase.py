@@ -1,4 +1,4 @@
-"""ϕphrase — Phrase-level compressor for φ-lang v5. Self-contained in shearch.
+"""ϕphrase — Phrase-level compressor for φ-lang v5. Self-contained in schearch.
 
 Zero-ambiguity design:
   Codes that collide with English words ("hi", "go", "be") are never assigned.
@@ -29,7 +29,7 @@ def _init_code_tables():
 _FREQ_WORDS = None
 
 def _load_freq_dict():
-    """Load frequency dictionary from shearch/dict/ (no shivtext dependency)."""
+    """Load frequency dictionary from schearch/dict/ (no shivtext dependency)."""
     global _FREQ_WORDS
     if _FREQ_WORDS is not None:
         return _FREQ_WORDS
