@@ -1,7 +1,7 @@
 Metadata-Version: 2.4
 Name: shearch
-Version: 0.3.3
-Summary: φ-lang v4 decoder — 3-char base-36 codes, 19,802 words. Read legacy φ-lang content.
+Version: 0.4.0
+Summary: φ-lang v4+v5 codec — 3-char base-36 v4 decoder + self-contained φphrase engine. Zero external deps.
 Project-URL: Homepage, https://github.com/shivtcdfinance/shearch
 Project-URL: Repository, https://github.com/shivtcdfinance/shearch
 Requires-Python: >=3.10

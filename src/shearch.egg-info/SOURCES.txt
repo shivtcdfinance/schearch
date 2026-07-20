@@ -1,8 +1,10 @@
 pyproject.toml
 src/shearch/__init__.py
+src/shearch/ϕphrase.py
 src/shearch.egg-info/PKG-INFO
 src/shearch.egg-info/SOURCES.txt
 src/shearch.egg-info/dependency_links.txt
 src/shearch.egg-info/top_level.txt
+src/shearch/dict/frequency_dictionary_en_82_765_opt.txt
 src/shearch/dict/v4.dict
 src/shearch/dict/v5_codes.json

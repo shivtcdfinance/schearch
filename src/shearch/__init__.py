@@ -2,12 +2,13 @@
 
 v4: 3-char base-36 codes, 19,802 words (legacy, skill paths)
 v5: 2-char base-62 codes, 3,781 phrase codes (transport format)
+Full φphrase engine: session-based encode/decode with composition learning + fallbacks.
 
 Both encoders work standalone. No shivtext required.
 """
 import os, json
 
-__version__ = "0.3.3"
+__version__ = "0.4.0"
 
 _CUR = os.path.dirname(os.path.abspath(__file__))
 _DICT_PATH = os.path.join(_CUR, "dict", "v4.dict")

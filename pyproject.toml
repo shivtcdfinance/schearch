@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shearch"
-version = "0.3.3"
-description = "φ-lang v4 decoder — 3-char base-36 codes, 19,802 words. Read legacy φ-lang content."
+version = "0.4.0"
+description = "φ-lang v4+v5 codec — 3-char base-36 v4 decoder + self-contained φphrase engine. Zero external deps."
 requires-python = ">=3.10"
 
 [project.urls]
@@ -19,4 +19,4 @@ Repository = "https://github.com/shivtcdfinance/shearch"
 where = ["src"]
 
 [tool.setuptools.package-data]
-shearch = ["dict/*.dict", "dict/*.json"]
+shearch = ["dict/*.dict", "dict/*.json", "dict/*.txt"]
